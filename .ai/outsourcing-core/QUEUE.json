@@ -1,0 +1,212 @@
+{
+  "schema_version": "2.0",
+  "project_id": "nails-pos",
+  "automation_stage": "MONTH_1_CONTROLLED",
+  "quota_policy": {
+    "max_daily_quota_percent": 90,
+    "reserved_human_buffer_percent": 10,
+    "max_daily_atomic_tasks": 18,
+    "tasks_executed_today": 2,
+    "last_reset_date": "2026-11-27"
+  },
+  "auto_merge_policy": {
+    "enabled": false,
+    "unlock_criteria": {
+      "min_completed_tasks": 20,
+      "min_first_pass_qa_rate": 0.90,
+      "min_human_approval_rate": 0.90
+    },
+    "always_require_human_review_domains": [
+      "payment_live",
+      "db_migration",
+      "legal_compliance_signoff",
+      "production_deploy"
+    ],
+    "spot_check_sample_rate": 0.10
+  },
+  "locked_files_pending_review": [
+    "idea/nails-pos/package.json",
+    "idea/nails-pos/tsconfig.json",
+    "idea/nails-pos/src/config/settings.json",
+    "idea/nails-pos/src/modules/core/result.ts",
+    "idea/nails-pos/src/modules/core/types.ts",
+    "idea/nails-pos/tests/result.test.ts"
+  ],
+  "tasks": [
+    {
+      "task_id": "NP-001",
+      "project_id": "nails-pos",
+      "title": "Initialize Strict TypeScript Scaffold & Zero-Secret Settings",
+      "domain": "foundation",
+      "high_risk_domain": false,
+      "status": "AWAITING_HUMAN_REVIEW",
+      "priority": "P0",
+      "branch": "wt/nails-pos/NP-001",
+      "target_files": [
+        "idea/nails-pos/package.json",
+        "idea/nails-pos/tsconfig.json",
+        "idea/nails-pos/src/config/settings.json"
+      ],
+      "dependencies": [],
+      "verify_command": "node .ai/outsourcing-core/scripts/hard_gate.mjs --project=idea/nails-pos",
+      "acceptance_criteria": [
+        "tsconfig.json enforces strict: true, noImplicitAny: true, noUncheckedIndexedAccess: true",
+        "settings.json contains salonProfile, turnRules, financialRules, hardwareAdapters, loyaltyRules, legalCompliance with zero hardcoded secrets",
+        "All files pass hard_gate.mjs check"
+      ]
+    },
+    {
+      "task_id": "NP-002",
+      "project_id": "nails-pos",
+      "title": "Rust-Style Result<T, PosError> & Core Domain Types (Cents-Based)",
+      "domain": "core_types",
+      "high_risk_domain": false,
+      "status": "AWAITING_HUMAN_REVIEW",
+      "priority": "P0",
+      "branch": "wt/nails-pos/NP-002",
+      "target_files": [
+        "idea/nails-pos/src/modules/core/result.ts",
+        "idea/nails-pos/src/modules/core/types.ts",
+        "idea/nails-pos/tests/result.test.ts"
+      ],
+      "dependencies": ["NP-001"],
+      "verify_command": "node .ai/outsourcing-core/scripts/hard_gate.mjs --project=idea/nails-pos",
+      "acceptance_criteria": [
+        "Implements Ok<T>, Err<E>, Result<T, PosError> helper functions with zero any types and zero exceptions for expected domain errors",
+        "All monetary values in Ticket, ServiceItem, PayrollSummary, and GiftCard use integer Cents to prevent floating-point drift",
+        "Includes CustomerFormulaRecord (color code, powder/gel type, nail shape/length, allergy notes) and LegalConsentRecord interfaces"
+      ]
+    },
+    {
+      "task_id": "NP-003",
+      "project_id": "nails-pos",
+      "title": "Offline-First Local WAL Storage & Outbox Sync Queue",
+      "domain": "offline_storage",
+      "high_risk_domain": false,
+      "status": "READY",
+      "priority": "P0",
+      "branch": "wt/nails-pos/NP-003",
+      "target_files": [
+        "idea/nails-pos/src/db/offline-storage.ts",
+        "idea/nails-pos/src/db/offline-storage-helper.ts",
+        "idea/nails-pos/tests/offline-storage.test.ts"
+      ],
+      "dependencies": ["NP-002"],
+      "verify_command": "node .ai/outsourcing-core/scripts/hard_gate.mjs --project=idea/nails-pos",
+      "acceptance_criteria": [
+        "Operates 100% offline when salon WiFi/Internet drops by writing append-only WAL entries and atomic JSON snapshots (.tmp -> rename)",
+        "Enforces Optimistic Locking (version check) on Technician, Ticket, and GiftCard updates, returning Result Err(CONCURRENT_MODIFICATION) on mismatch",
+        "Queues cloud backup / SMS events in an offline outbox and replays idempotently when connection resumes"
+      ]
+    },
+    {
+      "task_id": "NP-004",
+      "project_id": "nails-pos",
+      "title": "Hardware Bridge: PAX A920 Anti-Freeze Terminal & ESC/POS Receipt Printer",
+      "domain": "hardware_bridge",
+      "high_risk_domain": true,
+      "status": "READY",
+      "priority": "P0",
+      "branch": "wt/nails-pos/NP-004",
+      "target_files": [
+        "idea/nails-pos/src/adapters/hardware/pax-bridge.ts",
+        "idea/nails-pos/src/adapters/hardware/escpos-printer.ts",
+        "idea/nails-pos/tests/hardware-bridge.test.ts"
+      ],
+      "dependencies": ["NP-002"],
+      "verify_command": "node .ai/outsourcing-core/scripts/hard_gate.mjs --project=idea/nails-pos",
+      "acceptance_criteria": [
+        "Simulates LAN communication with PAX A920 including 5s heartbeat, 45s tip-screen freeze detection, and forceCancelFrozenTerminal() sending ABORT packet",
+        "Enforces idempotencyKey lock so double-clicking PAY never double-charges a card",
+        "ESC/POS printer adapter renders 80mm (48 chars) and 58mm (32 chars) receipts with masked card digits (PCI non-custodial compliance)"
+      ]
+    },
+    {
+      "task_id": "NP-005",
+      "project_id": "nails-pos",
+      "title": "Flat Turn Engine (8 Nail Salon Rules with Linus Good Taste)",
+      "domain": "turn_engine",
+      "high_risk_domain": false,
+      "status": "READY",
+      "priority": "P0",
+      "branch": "wt/nails-pos/NP-005",
+      "target_files": [
+        "idea/nails-pos/src/modules/turns/turn-helper.ts",
+        "idea/nails-pos/src/modules/turns/turn-service.ts",
+        "idea/nails-pos/tests/turn-service.test.ts"
+      ],
+      "dependencies": ["NP-002"],
+      "verify_command": "node .ai/outsourcing-core/scripts/hard_gate.mjs --project=idea/nails-pos",
+      "acceptance_criteria": [
+        "3-tier priority: Clock-in order -> Lowest fullTurnCount -> Earliest finishing busy tech matching requiredSkill",
+        "Services under $35.00 (3500 cents) assign bottom-up from available queue without incrementing fullTurnCount",
+        "Client Request preserves regular queue position; early cancel <= 5 minutes restores tech to head of queue; max nesting depth <= 3"
+      ]
+    },
+    {
+      "task_id": "NP-006",
+      "project_id": "nails-pos",
+      "title": "Customer Color/Chemical Formula History, Loyalty & QR Gift Card",
+      "domain": "customer_crm",
+      "high_risk_domain": false,
+      "status": "READY",
+      "priority": "P1",
+      "branch": "wt/nails-pos/NP-006",
+      "target_files": [
+        "idea/nails-pos/src/modules/clients/customer-history-service.ts",
+        "idea/nails-pos/src/modules/clients/giftcard-service.ts",
+        "idea/nails-pos/tests/customer-history.test.ts"
+      ],
+      "dependencies": ["NP-002"],
+      "verify_command": "node .ai/outsourcing-core/scripts/hard_gate.mjs --project=idea/nails-pos",
+      "acceptance_criteria": [
+        "Stores and retrieves per-visit nail formula history: brand/color code (e.g., OPI Funny Bunny, Acrylic Powder, Builder Gel, Gel-X), nail shape/length, preferred tech, and chemical allergy warnings",
+        "Automatically calculates $300 spend milestone -> $10 reward voucher in integer cents",
+        "Issues and redeems QR Gift Cards with partial balance split-payment support and negative balance protection"
+      ]
+    },
+    {
+      "task_id": "NP-007",
+      "project_id": "nails-pos",
+      "title": "US Legal & Security Guard: TCPA SMS Gate, PCI Redaction & 1099 Tax Disclaimer",
+      "domain": "legal_security",
+      "high_risk_domain": true,
+      "status": "READY",
+      "priority": "P0",
+      "branch": "wt/nails-pos/NP-007",
+      "target_files": [
+        "idea/nails-pos/src/modules/legal/compliance-guard.ts",
+        "idea/nails-pos/tests/compliance-guard.test.ts"
+      ],
+      "dependencies": ["NP-002"],
+      "verify_command": "node .ai/outsourcing-core/scripts/hard_gate.mjs --project=idea/nails-pos",
+      "acceptance_criteria": [
+        "TCPA compliance: blocks promotional/reminder SMS unless explicit opt-in timestamp exists; immediately and permanently locks phone number on STOP/UNSUBSCRIBE reply; blocks SMS outside 08:00-21:00 recipient local time",
+        "PCI-DSS guard: rejects or redacts any raw PAN/CVV string before storage or logging",
+        "Attaches mandatory US 1099 / Payroll Tax & Tip Estimation Legal Disclaimer to every technician payout sheet and Z-Report"
+      ]
+    },
+    {
+      "task_id": "NP-008",
+      "project_id": "nails-pos",
+      "title": "Cent-Exact 60/40 Payroll Calculator & Daily Z-Report",
+      "domain": "money_payroll",
+      "high_risk_domain": true,
+      "status": "READY",
+      "priority": "P0",
+      "branch": "wt/nails-pos/NP-008",
+      "target_files": [
+        "idea/nails-pos/src/modules/money/payroll-helper.ts",
+        "idea/nails-pos/src/modules/money/payroll-service.ts",
+        "idea/nails-pos/tests/payroll-service.test.ts"
+      ],
+      "dependencies": ["NP-002", "NP-007"],
+      "verify_command": "node .ai/outsourcing-core/scripts/hard_gate.mjs --project=idea/nails-pos",
+      "acceptance_criteria": [
+        "Deducts SupplyFee in cents before splitting 60/40 (or custom tech rate), guaranteeing techShareCents + salonShareCents === netCommissionableCents with zero rounding loss",
+        "Deducts configured card processing fee (2%) from card tips only; salon absorbs 100% of service card processing fee",
+        "Separates Cash payout vs Check/Direct Deposit payout and embeds the mandatory legal tax disclaimer from compliance-guard"
+      ]
+    }
+  ]
+}

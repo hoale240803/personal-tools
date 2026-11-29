@@ -1,0 +1,15 @@
+{
+  "name": "nails-pos",
+  "version": "1.0.0",
+  "description": "Offline-First US Nail Salon POS Platform (Strict TypeScript + Rust Result Pattern + Linus Flat Architecture)",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "verify": "node ../../.ai/outsourcing-core/scripts/hard_gate.mjs --project=idea/nails-pos"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.4"
+  }
+}

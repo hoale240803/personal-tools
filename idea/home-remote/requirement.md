@@ -1,0 +1,3 @@
+Tôi muốn tạo một cái app local để kết nối tất cả các thiết bị thông minh trong nhà và tiệm nails hoặc nơi làm việc.
+ TV, điều hòa, máy tính, máy giặt, máy in, ...
+ Chức năng: Bật tắt các thiết bị rồi tính tiếp

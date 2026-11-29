@@ -1,0 +1,44 @@
+{
+  "salonProfile": {
+    "salonName": "Michigan Nails & Spa POS",
+    "stateCode": "MI",
+    "timezone": "America/Detroit",
+    "salesTaxRateBps": 0
+  },
+  "turnRules": {
+    "turnPriceThresholdCents": 3500,
+    "earlyCancelWindowMinutes": 5,
+    "requestCountsAsRegularTurn": false
+  },
+  "financialRules": {
+    "defaultTechCommissionBps": 6000,
+    "salonCommissionBps": 4000,
+    "cardProcessingFeeBps": 200,
+    "deductFeeFromCardTip": true,
+    "passCardSurchargeToCustomer": false
+  },
+  "hardwareAdapters": {
+    "useMockTerminal": true,
+    "paxTerminalIpEnvKey": "PAX_TERMINAL_IP",
+    "paxTerminalPortEnvKey": "PAX_TERMINAL_PORT",
+    "paxTipTimeoutMs": 45000,
+    "paxHeartbeatIntervalMs": 5000,
+    "useMockPrinter": true,
+    "printerPaperWidthMm": 80,
+    "useMockSms": true,
+    "twilioSidEnvKey": "TWILIO_ACCOUNT_SID",
+    "twilioAuthTokenEnvKey": "TWILIO_AUTH_TOKEN"
+  },
+  "loyaltyRules": {
+    "spendMilestoneCents": 30000,
+    "rewardDiscountCents": 1000,
+    "smsReminderHoursBefore": 2
+  },
+  "legalCompliance": {
+    "requireExplicitTcpaOptIn": true,
+    "tcpaQuietHoursStartLocal": 21,
+    "tcpaQuietHoursEndLocal": 8,
+    "pciNonCustodialMode": true,
+    "attach1099TaxDisclaimer": true
+  }
+}

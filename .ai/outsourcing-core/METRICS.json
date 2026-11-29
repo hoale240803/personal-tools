@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "project_id": "nails-pos",
+  "summary_kpis": {
+    "total_tasks_completed": 2,
+    "first_pass_qa_success_count": 2,
+    "first_pass_qa_rate": 1.0,
+    "human_approved_first_time_count": 0,
+    "human_approval_rate": 0.0,
+    "total_retries": 0,
+    "ready_for_month_2_auto_merge": false
+  },
+  "daily_quota_ledger": {
+    "2026-11-27": {
+      "max_allowed_tasks_90_percent": 18,
+      "reserved_buffer_10_percent": 2,
+      "tasks_run": 2,
+      "estimated_quota_used_percent": 10
+    }
+  },
+  "rca_breakdown": {
+    "BA_SPEC_AMBIGUOUS": 0,
+    "DEV_LOGIC_OR_TYPE_ERROR": 0,
+    "DEV_LINUS_STYLE_VIOLATION": 0,
+    "TEST_COVERAGE_GAP": 0,
+    "DEVOPS_ENV_OR_CONFIG": 0
+  },
+  "task_history": []
+}

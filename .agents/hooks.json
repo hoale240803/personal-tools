@@ -1,0 +1,17 @@
+{
+  "aise-hard-gate": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ../.ai/outsourcing-core/scripts/pre_tool_hook.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

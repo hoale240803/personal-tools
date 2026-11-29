@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "path": ".agents/skills"
+    },
+    {
+      "path": ".ai/outsourcing-core",
+      "include_only": [
+        "ba-team",
+        "dev-team",
+        "testing-team",
+        "devops-team"
+      ]
+    }
+  ]
+}
