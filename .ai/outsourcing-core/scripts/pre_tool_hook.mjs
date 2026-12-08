@@ -63,7 +63,20 @@ if ((toolName === 'write_file' || toolName === 'edit_file') && targetPath.includ
   }
 
   // 2. Check Rust + Linus forbidden patterns on .ts / .tsx files
+  // 2. Check Rust + Linus forbidden patterns on .ts / .tsx files (including <= 100 lines rule)
   if (targetPath.endsWith('.ts') || targetPath.endsWith('.tsx')) {
+    if (toolName === 'write_file' && args.Content) {
+      const lineCount = args.Content.split(/\r?\n/).length;
+      if (lineCount > 100) {
+        process.stdout.write(
+          JSON.stringify({
+            decision: 'deny',
+            reason: `Hard Gate (Max 100 Lines Rule): File has ${lineCount} lines (max allowed is 100 lines per file). Split into smaller modular files.`
+          })
+        );
+        process.exit(0);
+      }
+    }
     const checks = [
       { re: /@ts-ignore|@ts-nocheck|@ts-expect-error|eslint-disable/, msg: 'Hard Gate: Compiler/Linter suppression (@ts-ignore, eslint-disable) is strictly forbidden.' },
       { re: /\b:\s*any\b|\bas\s+any\b|<any>/, msg: 'Hard Gate (Rust Spirit): Explicit `any` type is forbidden. Define concrete interfaces or generic types.' },

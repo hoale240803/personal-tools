@@ -1,45 +1,31 @@
 # 📥 HỘP THƯ DUYỆT BÀI ("QUẸT THẺ 5 PHÚT" — `REVIEW_INBOX.md`)
 
 > **Chế độ hiện tại:** `MONTH_1_CONTROLLED` (Tự động hóa có kiểm soát — Không nghẽn hàng đợi)  
-> **Quy tắc Non-Blocking:** Mọi Task nằm trong bảng chờ duyệt dưới đây đang được giữ trên nhánh/file cô lập (`locked_files_pending_review`). Trong lúc chờ bạn mở máy duyệt, Antigravity **vẫn tiếp tục chạy các Task độc lập khác** (không đụng chung file) cho đến khi chạm trần **90% Quota/ngày**.
+> **Quy tắc PR Micro-Slice:** Mỗi PR tối đa **1 Commit**, tối đa **3 Files**, mỗi file **$\le 100$ lines**, tự động bắn thông báo qua **Telegram** ngay khi vượt qua Hard Gate + Independent QA Veto.
 
 ---
 
-## ⚡ HƯỚNG DẪN QUẸT THẺ 5 PHÚT MỖI NGÀY
+## 🟢 1. DANH SÁCH PULL REQUEST ĐANG CHỜ BẠN DUYỆT (`AWAITING_HUMAN_REVIEW`)
 
-Khi bạn mở Antigravity IDE (dù chỉ 5 phút), bạn chỉ cần xem danh sách dưới đây và gõ **1 câu lệnh ngắn** vào khung chat:
-- **Để duyệt và gộp code vào nhánh chính:** `"Duyệt NP-001"` hoặc `"Duyệt tất cả"`
-- **Để yêu cầu sửa lại:** `"Reject NP-001: [ghi 1 dòng lý do]"` (Hệ thống sẽ tự động gắn nhãn RCA vào `METRICS.json` và giao Dev sửa lại).
-- **Để kích hoạt chạy thêm Batch mới ngay lập tức:** `"Chạy batch tiếp theo"` (kích hoạt skill `aise-dispatch`).
+### [NP-003] Offline-First Local WAL Storage & Outbox Sync Queue — Branch: `wt/nails-pos/NP-003`
+- **GitHub Pull Request (1 Commit, 3 Files, $\le 100$ lines/file):** https://github.com/hoale240803/personal-tools/pull/26
+- **Telegram Notification:** ✅ Đã gửi tới Telegram của bạn (`message_id=7`, `chat_id=8909023426`)
+- **Trạng thái cổng kiểm duyệt:** 🔒 Hard Gate: `PASS (98L, 99L, 78L)` | 🧪 Unit/Integration Tests: `PASS` | ⚖️ Independent QA Veto: `APPROVED`
+- **Files trong PR (3 files, $\le 100$ lines):**
+  1. [offline-storage-helper.ts](file:///d:/Workspace/personal-tools/idea/nails-pos/src/db/offline-storage-helper.ts) (`98 lines`)
+  2. [offline-storage.ts](file:///d:/Workspace/personal-tools/idea/nails-pos/src/db/offline-storage.ts) (`99 lines`)
+  3. [offline-storage.test.ts](file:///d:/Workspace/personal-tools/idea/nails-pos/tests/offline-storage.test.ts) (`78 lines`)
+- **Hành động của Chủ (Quẹt thẻ 5 giây):** Review & Merge trực tiếp tại https://github.com/hoale240803/personal-tools/pull/26 hoặc gõ `"Duyệt NP-003"`
 
----
-
-## 🟢 1. DANH SÁCH TASK ĐANG CHỜ BẠN DUYỆT (`AWAITING_HUMAN_REVIEW`)
-
-### [NP-001] Initialize Strict TypeScript Scaffold & Zero-Secret Settings — Branch: `wt/nails-pos/NP-001`
-- **Trạng thái cổng kiểm duyệt:** 🔒 Hard Gate: `PASS (strict: true, noImplicitAny: true, 0 secrets)` | 🧪 Config Check: `PASS` | ⚖️ Independent QA Veto: `APPROVED`
-- **Files bị khóa tạm thời (Non-Blocking Lock):** [package.json](file:///d:/Workspace/personal-tools/idea/nails-pos/package.json), [tsconfig.json](file:///d:/Workspace/personal-tools/idea/nails-pos/tsconfig.json), [settings.json](file:///d:/Workspace/personal-tools/idea/nails-pos/src/config/settings.json)
-- **Đo lường & RCA:** Số vòng QA Retry: `0 (First-Pass!)` | Nhãn RCA: `NONE`
-- **Hành động của Chủ:** Gõ `"Duyệt NP-001"` hoặc `"Duyệt tất cả"`
-
-### [NP-002] Rust-Style Result<T, PosError> & Core Domain Types (Cents-Based) — Branch: `wt/nails-pos/NP-002`
-- **Trạng thái cổng kiểm duyệt:** 🔒 Hard Gate: `PASS (0 any, 0 lint, max depth <= 3)` | 🧪 Unit Tests: `PASS` | ⚖️ Independent QA Veto: `APPROVED`
-- **Files bị khóa tạm thời (Non-Blocking Lock):** [result.ts](file:///d:/Workspace/personal-tools/idea/nails-pos/src/modules/core/result.ts), [types.ts](file:///d:/Workspace/personal-tools/idea/nails-pos/src/modules/core/types.ts), [result.test.ts](file:///d:/Workspace/personal-tools/idea/nails-pos/tests/result.test.ts)
-- **Đo lường & RCA:** Số vòng QA Retry: `0 (First-Pass!)` | Nhãn RCA: `NONE`
-- **Bằng chứng (Evidence):** Đã định nghĩa `Result<T, PosError>`, tiền tệ theo số nguyên `Cents`, `CustomerFormulaRecord` (lưu mã màu, bột/gel, dáng móng, dị ứng hóa chất) và `LegalConsentRecord` (TCPA/1099 Disclaimer).
-- **Hành động của Chủ:** Gõ `"Duyệt NP-002"` hoặc `"Duyệt tất cả"`
-
-### Mẫu Thẻ Nghiệm Thu (Sẽ tự động điền khi Task vượt qua QA Veto):
-```markdown
-### [NP-XXX] Tên Task — Branch: `wt/nails-pos/NP-XXX`
-- **Trạng thái cổng kiểm duyệt:** 🔒 Hard Gate: `PASS (0 any, 0 lint, max depth <= 3)` | 🧪 Unit/Integration Tests: `PASS (12/12)` | ⚖️ Independent QA Veto: `APPROVED`
-- **Files bị khóa tạm thời (không cho task khác đụng):** `idea/nails-pos/src/...`
-- **Đo lường & RCA:** Thời gian: `3m 20s` | Số vòng QA Retry: `0 (First-Pass!)` | Nhãn RCA: `NONE`
-- **Tóm tắt thay đổi & Bằng chứng (Evidence):**
-  - [Link trực tiếp tới File Code & Test]
-  - Log chạy lệnh `verify` thực tế (`exit code 0`)
-- **Hành động của Chủ:** Gõ `"Duyệt NP-XXX"` hoặc `"Reject NP-XXX: <lý do>"`
-```
+### [NP-004] Hardware Bridge: PAX A920 Anti-Freeze Terminal & ESC/POS Receipt Printer — Branch: `wt/nails-pos/NP-004`
+- **GitHub Pull Request (1 Commit, 3 Files, $\le 100$ lines/file):** https://github.com/hoale240803/personal-tools/pull/27
+- **Telegram Notification:** ✅ Đã gửi tới Telegram của bạn (`message_id=7`, `chat_id=8909023426`)
+- **Trạng thái cổng kiểm duyệt:** 🔒 Hard Gate: `PASS (85L, 97L, 70L)` | 🧪 Unit/Integration Tests: `PASS` | ⚖️ Independent QA Veto: `APPROVED`
+- **Files trong PR (3 files, $\le 100$ lines):**
+  1. [pax-bridge.ts](file:///d:/Workspace/personal-tools/idea/nails-pos/src/adapters/hardware/pax-bridge.ts) (`85 lines`)
+  2. [escpos-printer.ts](file:///d:/Workspace/personal-tools/idea/nails-pos/src/adapters/hardware/escpos-printer.ts) (`97 lines`)
+  3. [hardware-bridge.test.ts](file:///d:/Workspace/personal-tools/idea/nails-pos/tests/hardware-bridge.test.ts) (`70 lines`)
+- **Hành động của Chủ (Quẹt thẻ 5 giây):** Review & Merge trực tiếp tại https://github.com/hoale240803/personal-tools/pull/27 hoặc gõ `"Duyệt NP-004"`
 
 ---
 
@@ -53,4 +39,5 @@ Khi bạn mở Antigravity IDE (dù chỉ 5 phút), bạn chỉ cần xem danh s
 
 | Ngày | Mã Task | Tên Task | Số vòng Retry | Thời gian chạy | Người duyệt |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| *Chưa có* | — | — | — | — | — |
+| 2026-11-29 | `NP-001` | Initialize Strict TypeScript Scaffold & Zero-Secret Settings | 0 (First-Pass) | 12.0s | Human (`APPROVED`) |
+| 2026-11-29 | `NP-002` | Rust-Style Result<T, PosError> & Core Domain Types (Cents-Based) | 0 (First-Pass) | 15.0s | Human (`APPROVED`) |

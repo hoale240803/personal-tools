@@ -127,10 +127,16 @@ Acceptance Criteria:
 {defect_context}
 
 MANDATORY ENGINEERING LAWS (Claude + Rust + Linus Torvalds):
+MANDATORY ENGINEERING LAWS (Claude + Rust + Linus Torvalds + Strict PR Micro-Slice Rules):
 1. Reference `.ai/outsourcing-core/specs/18-APP-nails-pos-spec.md`.
 2. Rust Spirit: Zero `any`, zero `@ts-ignore`, zero empty `catch` blocks. Use explicit `Result<T, PosError>` for domain errors and integer `cents` for all money calculations.
 3. Linus Good Taste: Flat > Nested (max control-flow nesting depth <= 3; use early returns/guard clauses; max 350 lines per file).
 4. TDD & Verification: Implement the code and unit tests, then run `{task['verify_command']}` via `run_command` to prove 0 errors before finishing.
+2. STRICT SIZE LIMITS: Maximum 3 files per Task/PR, and EVERY file MUST be <= 100 lines (`hard_gate.mjs` and `pre_tool_hook.mjs` will reject > 100 lines).
+3. Rust Spirit: Zero `any`, zero `@ts-ignore`, zero empty `catch` blocks. Use explicit `Result<T, PosError>` for domain errors and integer `cents` for all money calculations.
+4. Linus Good Taste: Flat > Nested (max control-flow nesting depth <= 3; use early returns/guard clauses).
+5. TDD & Verification: Implement the code and unit tests, then run `{task['verify_command']}` via `run_command` to prove 0 errors before finishing.
+6. After QA passes, commit the changes in 1 single commit on branch `{task['branch']}`, open a GitHub PR (<= 3 files), and run `node .ai/outsourcing-core/scripts/telegram_notify.mjs --message="..."` to alert the Human Owner on Telegram.
 """
         final_dev_report = await agent(
             prompt=dev_prompt,

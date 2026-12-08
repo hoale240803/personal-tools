@@ -1,10 +1,10 @@
 /**
- * Core Domain Types & Constants for Nail Salon POS (`nails-pos`).
+ * Core Domain Types & Constants for Nail Salon POS (`nails-pos`, <= 100 lines).
  * All monetary amounts are stored in integer Cents (`Cents = number`) to prevent IEEE-754 drift.
  */
 
 export type Cents = number;
-export type BasisPoints = number; // 10000 bps = 100.00%, 6000 bps = 60.00%, 200 bps = 2.00%
+export type BasisPoints = number; // 10000 bps = 100%, 6000 bps = 60%, 200 bps = 2%
 
 export const POS_CONSTANTS = {
   DEFAULT_TURN_THRESHOLD_CENTS: 3500,
@@ -26,127 +26,58 @@ export const POS_CONSTANTS = {
 } as const;
 
 export type TechnicianStatus = 'AVAILABLE' | 'BUSY' | 'ON_BREAK' | 'CLOCKED_OUT';
-
-export type TurnAssignmentType =
-  | 'FULL_TURN'
-  | 'BONUS_UNDER_THRESHOLD'
-  | 'CLIENT_REQUEST'
-  | 'MANUAL_OVERRIDE';
-
-export type TicketStatus =
-  | 'OPEN'
-  | 'IN_SERVICE'
-  | 'PENDING_PAYMENT'
-  | 'PAID'
-  | 'CANCELLED_EARLY'
-  | 'VOIDED';
-
+export type TurnAssignmentType = 'FULL_TURN' | 'BONUS_UNDER_THRESHOLD' | 'CLIENT_REQUEST' | 'MANUAL_OVERRIDE';
+export type TicketStatus = 'OPEN' | 'IN_SERVICE' | 'PENDING_PAYMENT' | 'PAID' | 'CANCELLED_EARLY' | 'VOIDED';
 export type PaymentMethod = 'CASH' | 'CARD_PAX' | 'GIFT_CARD_QR' | 'SPLIT';
-
 export type PaxTerminalStatus =
-  | 'IDLE'
-  | 'WAITING_FOR_CARD'
-  | 'WAITING_FOR_TIP'
-  | 'PROCESSING'
-  | 'APPROVED'
-  | 'DECLINED'
-  | 'FROZEN_TIMEOUT'
-  | 'CANCELLED_BY_POS';
-
+  | 'IDLE' | 'WAITING_FOR_CARD' | 'WAITING_FOR_TIP' | 'PROCESSING'
+  | 'APPROVED' | 'DECLINED' | 'FROZEN_TIMEOUT' | 'CANCELLED_BY_POS';
 export type NailSystemType =
-  | 'ACRYLIC_POWDER'
-  | 'BUILDER_GEL'
-  | 'GEL_X'
-  | 'DIP_POWDER'
-  | 'REGULAR_POLISH'
-  | 'GEL_POLISH';
+  | 'ACRYLIC_POWDER' | 'BUILDER_GEL' | 'GEL_X' | 'DIP_POWDER' | 'REGULAR_POLISH' | 'GEL_POLISH';
 
 export interface CustomerFormulaRecord {
-  readonly visitDateIso: string;
-  readonly technicianId: string;
-  readonly systemType: NailSystemType;
-  readonly brandAndColorCode: string; // e.g., "OPI Funny Bunny + Bubble Bath"
-  readonly nailShape: string; // e.g., "Almond", "Coffin", "Square"
-  readonly nailLength: string; // e.g., "Short", "Medium", "Long"
-  readonly allergyOrChemicalNotes: string; // e.g., "HEMA-free primer only"
+  readonly visitDateIso: string; readonly technicianId: string; readonly systemType: NailSystemType;
+  readonly brandAndColorCode: string; readonly nailShape: string; readonly nailLength: string;
+  readonly allergyOrChemicalNotes: string;
 }
 
 export interface LegalConsentRecord {
-  readonly customerPhone: string;
-  readonly smsOptInGranted: boolean;
-  readonly optInTimestampIso: string | null;
+  readonly customerPhone: string; readonly smsOptInGranted: boolean; readonly optInTimestampIso: string | null;
   readonly optInSource: 'COUNTER_TABLET' | 'WEB_BOOKING' | 'NONE';
-  readonly permanentlyBlockedByStopKeyword: boolean;
-  readonly stopReceivedAtIso: string | null;
+  readonly permanentlyBlockedByStopKeyword: boolean; readonly stopReceivedAtIso: string | null;
 }
 
 export interface Technician {
-  readonly id: string;
-  readonly name: string;
-  readonly phone: string;
-  readonly skills: readonly string[];
-  readonly commissionBps: BasisPoints;
-  readonly status: TechnicianStatus;
-  readonly clockInTimeIso: string | null;
-  readonly clockInOrder: number;
-  readonly fullTurnCount: number;
-  readonly bonusTurnCount: number;
-  readonly requestCount: number;
-  readonly estimatedAvailableAtIso: string | null;
-  readonly version: number;
+  readonly id: string; readonly name: string; readonly phone: string; readonly skills: readonly string[];
+  readonly commissionBps: BasisPoints; readonly status: TechnicianStatus; readonly clockInTimeIso: string | null;
+  readonly clockInOrder: number; readonly fullTurnCount: number; readonly bonusTurnCount: number;
+  readonly requestCount: number; readonly estimatedAvailableAtIso: string | null; readonly version: number;
 }
 
 export interface ServiceItem {
-  readonly id: string;
-  readonly name: string;
-  readonly categoryId: string;
-  readonly priceCents: Cents;
-  readonly supplyFeeCents: Cents;
-  readonly estimatedMinutes: number;
-  readonly requiredSkill: string;
+  readonly id: string; readonly name: string; readonly categoryId: string; readonly priceCents: Cents;
+  readonly supplyFeeCents: Cents; readonly estimatedMinutes: number; readonly requiredSkill: string;
 }
 
 export interface TicketLineItem {
-  readonly lineId: string;
-  readonly serviceId: string;
-  readonly serviceName: string;
-  readonly priceCents: Cents;
-  readonly supplyFeeCents: Cents;
-  readonly assignedTechId: string;
-  readonly assignmentType: TurnAssignmentType;
+  readonly lineId: string; readonly serviceId: string; readonly serviceName: string; readonly priceCents: Cents;
+  readonly supplyFeeCents: Cents; readonly assignedTechId: string; readonly assignmentType: TurnAssignmentType;
   readonly startedAtIso: string;
 }
 
 export interface Ticket {
-  readonly id: string;
-  readonly customerId: string | null;
-  readonly status: TicketStatus;
-  readonly lines: readonly TicketLineItem[];
-  readonly subtotalCents: Cents;
-  readonly discountCents: Cents;
-  readonly taxCents: Cents;
-  readonly tipCents: Cents;
-  readonly totalCents: Cents;
-  readonly paymentMethod: PaymentMethod | null;
-  readonly idempotencyKey: string;
-  readonly createdAtIso: string;
-  readonly paidAtIso: string | null;
-  readonly version: number;
+  readonly id: string; readonly customerId: string | null; readonly status: TicketStatus;
+  readonly lines: readonly TicketLineItem[]; readonly subtotalCents: Cents; readonly discountCents: Cents;
+  readonly taxCents: Cents; readonly tipCents: Cents; readonly totalCents: Cents;
+  readonly paymentMethod: PaymentMethod | null; readonly idempotencyKey: string;
+  readonly createdAtIso: string; readonly paidAtIso: string | null; readonly version: number;
 }
 
 export interface PayrollSummary {
-  readonly technicianId: string;
-  readonly technicianName: string;
-  readonly dateIso: string;
-  readonly grossServiceSalesCents: Cents;
-  readonly totalSupplyFeeDeductedCents: Cents;
-  readonly netCommissionableCents: Cents;
-  readonly techCommissionEarnedCents: Cents;
-  readonly salonShareCents: Cents;
-  readonly cardTipsGrossCents: Cents;
-  readonly cardTipFeeDeductedCents: Cents;
-  readonly cardTipsNetCents: Cents;
-  readonly payoutCashCents: Cents;
-  readonly payoutCheckOrDirectDepositCents: Cents;
-  readonly legalDisclaimer: string;
+  readonly technicianId: string; readonly technicianName: string; readonly dateIso: string;
+  readonly grossServiceSalesCents: Cents; readonly totalSupplyFeeDeductedCents: Cents;
+  readonly netCommissionableCents: Cents; readonly techCommissionEarnedCents: Cents;
+  readonly salonShareCents: Cents; readonly cardTipsGrossCents: Cents; readonly cardTipFeeDeductedCents: Cents;
+  readonly cardTipsNetCents: Cents; readonly payoutCashCents: Cents;
+  readonly payoutCheckOrDirectDepositCents: Cents; readonly legalDisclaimer: string;
 }

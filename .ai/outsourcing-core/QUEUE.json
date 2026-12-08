@@ -25,12 +25,12 @@
     "spot_check_sample_rate": 0.10
   },
   "locked_files_pending_review": [
-    "idea/nails-pos/package.json",
-    "idea/nails-pos/tsconfig.json",
-    "idea/nails-pos/src/config/settings.json",
-    "idea/nails-pos/src/modules/core/result.ts",
-    "idea/nails-pos/src/modules/core/types.ts",
-    "idea/nails-pos/tests/result.test.ts"
+    "idea/nails-pos/src/db/offline-storage.ts",
+    "idea/nails-pos/src/db/offline-storage-helper.ts",
+    "idea/nails-pos/tests/offline-storage.test.ts",
+    "idea/nails-pos/src/adapters/hardware/pax-bridge.ts",
+    "idea/nails-pos/src/adapters/hardware/escpos-printer.ts",
+    "idea/nails-pos/tests/hardware-bridge.test.ts"
   ],
   "tasks": [
     {
@@ -39,7 +39,7 @@
       "title": "Initialize Strict TypeScript Scaffold & Zero-Secret Settings",
       "domain": "foundation",
       "high_risk_domain": false,
-      "status": "AWAITING_HUMAN_REVIEW",
+      "status": "DONE",
       "priority": "P0",
       "branch": "wt/nails-pos/NP-001",
       "target_files": [
@@ -61,7 +61,7 @@
       "title": "Rust-Style Result<T, PosError> & Core Domain Types (Cents-Based)",
       "domain": "core_types",
       "high_risk_domain": false,
-      "status": "AWAITING_HUMAN_REVIEW",
+      "status": "DONE",
       "priority": "P0",
       "branch": "wt/nails-pos/NP-002",
       "target_files": [
@@ -69,7 +69,9 @@
         "idea/nails-pos/src/modules/core/types.ts",
         "idea/nails-pos/tests/result.test.ts"
       ],
-      "dependencies": ["NP-001"],
+      "dependencies": [
+        "NP-001"
+      ],
       "verify_command": "node .ai/outsourcing-core/scripts/hard_gate.mjs --project=idea/nails-pos",
       "acceptance_criteria": [
         "Implements Ok<T>, Err<E>, Result<T, PosError> helper functions with zero any types and zero exceptions for expected domain errors",
@@ -91,7 +93,9 @@
         "idea/nails-pos/src/db/offline-storage-helper.ts",
         "idea/nails-pos/tests/offline-storage.test.ts"
       ],
-      "dependencies": ["NP-002"],
+      "dependencies": [
+        "NP-002"
+      ],
       "verify_command": "node .ai/outsourcing-core/scripts/hard_gate.mjs --project=idea/nails-pos",
       "acceptance_criteria": [
         "Operates 100% offline when salon WiFi/Internet drops by writing append-only WAL entries and atomic JSON snapshots (.tmp -> rename)",
@@ -113,7 +117,9 @@
         "idea/nails-pos/src/adapters/hardware/escpos-printer.ts",
         "idea/nails-pos/tests/hardware-bridge.test.ts"
       ],
-      "dependencies": ["NP-002"],
+      "dependencies": [
+        "NP-002"
+      ],
       "verify_command": "node .ai/outsourcing-core/scripts/hard_gate.mjs --project=idea/nails-pos",
       "acceptance_criteria": [
         "Simulates LAN communication with PAX A920 including 5s heartbeat, 45s tip-screen freeze detection, and forceCancelFrozenTerminal() sending ABORT packet",
@@ -135,7 +141,9 @@
         "idea/nails-pos/src/modules/turns/turn-service.ts",
         "idea/nails-pos/tests/turn-service.test.ts"
       ],
-      "dependencies": ["NP-002"],
+      "dependencies": [
+        "NP-002"
+      ],
       "verify_command": "node .ai/outsourcing-core/scripts/hard_gate.mjs --project=idea/nails-pos",
       "acceptance_criteria": [
         "3-tier priority: Clock-in order -> Lowest fullTurnCount -> Earliest finishing busy tech matching requiredSkill",
@@ -157,7 +165,9 @@
         "idea/nails-pos/src/modules/clients/giftcard-service.ts",
         "idea/nails-pos/tests/customer-history.test.ts"
       ],
-      "dependencies": ["NP-002"],
+      "dependencies": [
+        "NP-002"
+      ],
       "verify_command": "node .ai/outsourcing-core/scripts/hard_gate.mjs --project=idea/nails-pos",
       "acceptance_criteria": [
         "Stores and retrieves per-visit nail formula history: brand/color code (e.g., OPI Funny Bunny, Acrylic Powder, Builder Gel, Gel-X), nail shape/length, preferred tech, and chemical allergy warnings",
@@ -178,7 +188,9 @@
         "idea/nails-pos/src/modules/legal/compliance-guard.ts",
         "idea/nails-pos/tests/compliance-guard.test.ts"
       ],
-      "dependencies": ["NP-002"],
+      "dependencies": [
+        "NP-002"
+      ],
       "verify_command": "node .ai/outsourcing-core/scripts/hard_gate.mjs --project=idea/nails-pos",
       "acceptance_criteria": [
         "TCPA compliance: blocks promotional/reminder SMS unless explicit opt-in timestamp exists; immediately and permanently locks phone number on STOP/UNSUBSCRIBE reply; blocks SMS outside 08:00-21:00 recipient local time",
@@ -200,12 +212,78 @@
         "idea/nails-pos/src/modules/money/payroll-service.ts",
         "idea/nails-pos/tests/payroll-service.test.ts"
       ],
-      "dependencies": ["NP-002", "NP-007"],
+      "dependencies": [
+        "NP-002",
+        "NP-007"
+      ],
       "verify_command": "node .ai/outsourcing-core/scripts/hard_gate.mjs --project=idea/nails-pos",
       "acceptance_criteria": [
         "Deducts SupplyFee in cents before splitting 60/40 (or custom tech rate), guaranteeing techShareCents + salonShareCents === netCommissionableCents with zero rounding loss",
         "Deducts configured card processing fee (2%) from card tips only; salon absorbs 100% of service card processing fee",
         "Separates Cash payout vs Check/Direct Deposit payout and embeds the mandatory legal tax disclaimer from compliance-guard"
+      ]
+    },
+    {
+      "task_id": "SDK-001",
+      "project_id": "hl-sdk-ts",
+      "title": "Implement GeminiService & GeminiHelper from hl-sdk-specs/specs/gemini-spec.md",
+      "domain": "shared_sdk",
+      "high_risk_domain": false,
+      "status": "READY",
+      "priority": "P1",
+      "branch": "wt/hl-sdk-ts/SDK-001",
+      "target_files": [
+        "packages/hl-sdk-ts/src/types/gemini.types.ts",
+        "packages/hl-sdk-ts/src/helpers/GeminiHelper.ts",
+        "packages/hl-sdk-ts/src/services/GeminiService.ts"
+      ],
+      "dependencies": [],
+      "verify_command": "node packages/hl-sdk-specs/rules/hard_gate.mjs --project=packages/hl-sdk-ts --static-only",
+      "acceptance_criteria": [
+        "Implements GeminiService & GeminiHelper matching packages/hl-sdk-specs/specs/gemini-spec.md",
+        "Strictly <= 3 files and <= 100 lines per file, zero any, flat control flow <= 3 depth"
+      ]
+    },
+    {
+      "task_id": "SDK-002",
+      "project_id": "hl-sdk-ts",
+      "title": "Implement GmailService & GmailHelper from hl-sdk-specs/specs/gmail-spec.md",
+      "domain": "shared_sdk",
+      "high_risk_domain": false,
+      "status": "READY",
+      "priority": "P1",
+      "branch": "wt/hl-sdk-ts/SDK-002",
+      "target_files": [
+        "packages/hl-sdk-ts/src/types/gmail.types.ts",
+        "packages/hl-sdk-ts/src/helpers/GmailHelper.ts",
+        "packages/hl-sdk-ts/src/services/GmailService.ts"
+      ],
+      "dependencies": [],
+      "verify_command": "node packages/hl-sdk-specs/rules/hard_gate.mjs --project=packages/hl-sdk-ts --static-only",
+      "acceptance_criteria": [
+        "Implements GmailService & GmailHelper matching packages/hl-sdk-specs/specs/gmail-spec.md",
+        "Strictly <= 3 files and <= 100 lines per file, zero any, flat control flow <= 3 depth"
+      ]
+    },
+    {
+      "task_id": "SDK-003",
+      "project_id": "hl-sdk-ts",
+      "title": "Implement GoogleSheetService & GoogleSheetHelper from hl-sdk-specs/specs/google-sheet-spec.md",
+      "domain": "shared_sdk",
+      "high_risk_domain": false,
+      "status": "READY",
+      "priority": "P1",
+      "branch": "wt/hl-sdk-ts/SDK-003",
+      "target_files": [
+        "packages/hl-sdk-ts/src/types/google-sheet.types.ts",
+        "packages/hl-sdk-ts/src/helpers/GoogleSheetHelper.ts",
+        "packages/hl-sdk-ts/src/services/GoogleSheetService.ts"
+      ],
+      "dependencies": [],
+      "verify_command": "node packages/hl-sdk-specs/rules/hard_gate.mjs --project=packages/hl-sdk-ts --static-only",
+      "acceptance_criteria": [
+        "Implements GoogleSheetService & GoogleSheetHelper matching packages/hl-sdk-specs/specs/google-sheet-spec.md",
+        "Strictly <= 3 files and <= 100 lines per file, zero any, flat control flow <= 3 depth"
       ]
     }
   ]
