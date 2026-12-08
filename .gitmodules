@@ -1,0 +1,6 @@
+[submodule "packages/hl-sdk-specs"]
+	path = packages/hl-sdk-specs
+	url = https://github.com/hoale240803/hl-sdk-specs.git
+[submodule "packages/hl-sdk-ts"]
+	path = packages/hl-sdk-ts
+	url = https://github.com/hoale240803/hl-sdk-ts.git
